@@ -1,0 +1,171 @@
+/* Restaurant POS Front-End — raw HTML & CSS only */
+/* Theme */
+:root{
+  --brand:#d8393a;
+  --brand-dark:#b42e2f;
+  --accent:#111;
+  --muted:#f0f2f5;
+  --muted-2:#e6e8ec;
+  --ink:#2b2f36;
+  --ok:#0a7d2b;
+  --warn:#ff9f0a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color:var(--ink);
+  background:#fff;
+}
+/* Top titlebar */
+.titlebar{
+  background:#f7f7f7;
+  border-bottom:1px solid #ddd;
+  padding:.35rem .75rem;
+  font-weight:600;
+}
+/* Menubar */
+.menubar{
+  display:flex;
+  gap:1rem;
+  padding:.4rem .6rem;
+  border-bottom:1px solid #ddd;
+  background:#fff;
+  font-size:.92rem;
+}
+.menubar a{
+  color:#444;
+  text-decoration:none;
+  padding:.25rem .4rem;
+  border-radius:.35rem;
+}
+.menubar a:hover{background:var(--muted)}
+/* Utility chips */
+.chips{display:flex;gap:.5rem;align-items:center}
+.chip{
+  padding:.35rem .7rem;
+  border-radius:999px;
+  border:1px solid #d0d4db;
+  background:#fff;
+  font-weight:600;
+  font-size:.9rem;
+  cursor:pointer;
+}
+.chip.active{background:var(--brand); color:#fff; border-color:var(--brand)}
+/* Search */
+.searchbar{flex:1;display:flex;justify-content:flex-end}
+.searchbar input{
+  width:360px; max-width:48vw;
+  padding:.5rem .75rem;
+  border:1px solid #d0d4db;
+  border-radius:.45rem;
+  outline:none;
+}
+/* Header strip with tabs */
+.strip{
+  display:flex; align-items:center;
+  gap:.75rem; padding:.6rem .75rem;
+  border-bottom:1px solid #ddd;
+  background:#fff;
+  position:sticky; top:0; z-index:5;
+}
+/* POS Layout */
+.pos{
+  display:grid;
+  grid-template-columns: 420px 1fr;
+  gap:1rem; padding:1rem;
+  height: calc(100vh - 140px);
+}
+.card{
+  background:#fff;
+  border:1px solid #e1e4ea;
+  border-radius:.6rem;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04);
+  overflow:hidden;
+}
+.left .cart-empty{
+  height:280px; display:grid; place-content:center; color:#9096a2;
+  background:linear-gradient(180deg,#fafbfc,#f5f6f8);
+  border-bottom:1px dashed #d8dde6;
+}
+.table{
+  width:100%; border-collapse:collapse; font-size:.95rem;
+}
+.table th, .table td{
+  border-bottom:1px solid #eef1f4;
+  padding:.65rem .75rem; text-align:left;
+}
+.table th{background:#fbfcfd; font-weight:700; color:#637083}
+.table .qtyctrl{display:flex; gap:.25rem; align-items:center}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:36px; padding:0 .9rem; border-radius:.45rem;
+  border:1px solid #d0d4db; background:#fff; cursor:pointer;
+  font-weight:600;
+}
+.btn.solid{background:var(--brand); color:#fff; border-color:var(--brand)}
+.btn.dark{background:#111; color:#fff; border-color:#111}
+.btn.ghost{background:#fff}
+.btn.block{width:100%}
+.btn.small{height:30px; font-size:.9rem; padding:0 .6rem}
+.grid{
+  display:grid; gap:.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(210px,1fr));
+}
+.product{
+  position:relative; border-radius:.6rem; overflow:hidden; border:1px solid #e1e4ea;
+}
+.product .thumb{
+  height:140px; background:linear-gradient(135deg,#ddd,#bbb);
+  display:grid; place-content:center; font-weight:800; letter-spacing:.02em; color:#fff;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+}
+.product .meta{padding:.5rem .6rem; background:linear-gradient(0deg,#c63738,#d83a3b); color:#fff;}
+.badge{position:absolute; top:.5rem; right:.5rem; background:#000; color:#fff; font-weight:700; border-radius:.35rem; padding:.2rem .4rem; font-size:.8rem; opacity:.85}
+/* Summary footer in cart */
+.cart-summary{
+  display:grid; grid-template-columns:1fr 1fr; gap:.75rem; padding:.75rem;
+  border-top:1px solid #e1e4ea; background:#fff;
+}
+.kv{display:grid; grid-template-columns:1fr auto; gap:.25rem; font-weight:700}
+.kv .label{color:#637083; font-weight:600}
+.banner{
+  background:var(--accent); color:#fff; padding:.6rem .75rem; font-weight:800; letter-spacing:.04em;
+}
+/* Pills row (categories) */
+.pills{display:flex; gap:.5rem; padding:.5rem; overflow:auto; border-bottom:1px solid #e1e4ea; background:#fff}
+.pill{padding:.45rem .9rem; border:1px solid #d0d4db; border-radius:999px; background:#fff; white-space:nowrap; font-weight:700}
+.pill.active{background:var(--muted);}
+/* Modal (CSS-only using :target) */
+.modal{position:fixed; inset:0; display:none; background:rgba(15,17,20,.45); align-items:center; justify-content:center; padding:1rem}
+.modal .panel{background:#fff; border-radius:.6rem; border:1px solid #e1e4ea; width:min(900px,92vw); max-height:88vh; overflow:auto; box-shadow:0 20px 80px rgba(0,0,0,.25)}
+.modal .head{display:flex; justify-content:space-between; padding:1rem; border-bottom:1px solid #eef1f4; position:sticky; top:0; background:#fff}
+.modal .body{padding:1rem}
+.modal:target{display:flex}
+.close-x{font-weight:900; text-decoration:none; color:#000}
+/* Dashboard quick links */
+.quick-links{display:grid; grid-template-columns:repeat(5, 1fr); gap:1rem; padding:2rem 1rem}
+.quick-card{border:1px solid #e1e4ea; background:#fff; border-radius:1rem; padding:1.25rem; text-align:center; font-weight:700}
+.quick-card .icon{font-size:2rem; margin-bottom:.5rem}
+/* Receipt */
+.receipt{width:720px; margin:1rem auto; border:1px solid #ddd; padding:2rem}
+.receipt h2{text-align:center}
+.bar{height:80px; background:repeating-linear-gradient(90deg,#000 0 6px,#fff 6px 12px); margin-top:1rem}
+/* Helpers */
+.row{display:flex; gap:.75rem; align-items:center}
+.gap{gap:.5rem}
+.sep{height:1px;background:#eee;margin:.75rem 0}
+.small{font-size:.88rem;color:#637083}
+.right{margin-left:auto}
+/* Breadcrumb-like status */
+.legend{display:flex; gap:1rem; padding:.5rem .75rem; background:#fff; border-top:1px solid #eee}
+.legend .tag{padding:.35rem .6rem; border-radius:.35rem; font-weight:700; color:#fff}
+.tag.free{background:#4f46e5}.tag.selected{background:#111}.tag.hold{background:#0ea5e9}.tag.res{background:#f97316}
+/* Simple status bar */
+.statusbar{position:fixed; bottom:0; left:0; right:0; background:#f8f9fb; border-top:1px solid #e6e8ec; padding:.5rem .75rem; display:flex; gap:1rem; align-items:center}
+/* Make it a bit responsive */
+@media (max-width: 1024px){
+  .pos{grid-template-columns:1fr}
+  .cart-summary{grid-template-columns:1fr}
+}
