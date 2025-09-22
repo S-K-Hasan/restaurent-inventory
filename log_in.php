@@ -114,7 +114,6 @@ if (isset($_POST['submit'])) {
       text-decoration: underline;
     }
 
-    /* Responsive for small screens */
     @media (max-width: 20rem) {
       :root {
         font-size: 14px;
